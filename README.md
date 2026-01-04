@@ -1,6 +1,6 @@
-# React Authentication Mini App
+# React Register Form Mini App
 
-A small practice project built with React to implement a simple frontend authentication flow without a backend server.
+A small practice project built with React to implement a simple frontend Register form without a backend server.
 
 ## Features
 - Signup and login forms
