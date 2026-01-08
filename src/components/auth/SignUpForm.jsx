@@ -1,22 +1,37 @@
+// src/components/auth/SignUpForm.jsx
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
+/**
+ * SignUpForm component
+ * - Controlled form for user registration
+ * - Lifts new user data to parent via `addUser` prop
+ * - Resets fields after successful submission
+ */
 export default function SignUpForm({ addUser }) {
-  // Controlled form states
+  // Controlled input states
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
   const [username, setUsername] = useState("");
 
-  // Handle form submission and create a new user
+  /**
+   * Handle form submission
+   * - Validates that all fields are filled
+   * - Constructs newUser object
+   * - Calls addUser prop to lift state to parent
+   * - Resets form fields
+   */
   const submitHandler = (e) => {
     e.preventDefault();
 
-    // Optional validation (currently disabled)
+    // Basic validation
     if (!email || !password || !fullName || !username) {
-      alert("همه فیلدها الزامی است");
+      alert("All fields are required"); // translated message
+      return; // Stop submission if validation fails
     }
 
+    // Create new user object
     const newUser = {
       email,
       password,
@@ -24,15 +39,16 @@ export default function SignUpForm({ addUser }) {
       username,
     };
 
-    // Lift new user data up to App component
+    // Lift new user data to parent
     addUser(newUser);
 
-    // Reset form fields after successful submission
+    // Reset form fields
     setEmail("");
     setPassword("");
     setFullName("");
     setUsername("");
   };
+
   return (
     <>
       {/* Full viewport height container */}
@@ -48,8 +64,9 @@ export default function SignUpForm({ addUser }) {
             {/* Email input */}
             <div className="form-floating">
               <input
-                onChange={(e) => setEmail(e.target.value)}
+                type="email"
                 value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="form-control my-1"
                 id="floatingEmail"
                 placeholder="Email"
@@ -62,11 +79,11 @@ export default function SignUpForm({ addUser }) {
             <div className="form-floating">
               <input
                 type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 className="form-control my-1"
                 id="floatingPassword"
                 placeholder="Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
                 style={{ width: "300px" }}
               />
               <label htmlFor="floatingPassword">Password</label>
@@ -76,11 +93,11 @@ export default function SignUpForm({ addUser }) {
             <div className="form-floating">
               <input
                 type="text"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
                 className="form-control my-1"
                 id="floatingFullName"
                 placeholder="Full Name"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
                 style={{ width: "300px" }}
               />
               <label htmlFor="floatingFullName">Full Name</label>
@@ -90,17 +107,19 @@ export default function SignUpForm({ addUser }) {
             <div className="form-floating">
               <input
                 type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
                 className="form-control my-1"
                 id="floatingUsername"
                 placeholder="Username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
                 style={{ width: "300px" }}
               />
               <label htmlFor="floatingUsername">Username</label>
             </div>
 
+            {/* Submit button */}
             <button
+              type="submit"
               className="btn btn-primary btn-sm m-auto mt-4"
               style={{ width: "300px" }}
             >
@@ -108,13 +127,13 @@ export default function SignUpForm({ addUser }) {
             </button>
           </form>
 
-          {/* Redirect to login */}
+          {/* Redirect to login page */}
           <div
             style={{ width: "350px" }}
             className="border rounded m-auto d-flex justify-content-center align-items-center my-2 pt-3"
           >
             <p>
-              have an account?{" "}
+              Already have an account?{" "}
               <Link
                 to="/login"
                 className="text-primary link-underline link-underline-opacity-0"
